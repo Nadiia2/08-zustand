@@ -25,7 +25,7 @@ export async function generateMetadata({
     openGraph: {
       title: `Notes - ${tag} `,
       description: `Browsed notes tagged with "${tag}". Notehub allows you to filter and view notes based on specific tags for better organization.`,
-      url: `https://notehub.com/notes/filter/${slug.join("/")}`,
+      url: `https://08-zustand-olive-gamma.vercel.app/notes/filter/${slug.join("/")}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

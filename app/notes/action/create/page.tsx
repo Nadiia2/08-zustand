@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "Create note | NoteHub",
     description:
       "Create a new note in NoteHub - the efficient note-taking app for organizing your thoughts and ideas.",
-    url: "https://notehub.com/notes/action/create",
+    url: "https://08-zustand-olive-gamma.vercel.app/notes/action/create",
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
