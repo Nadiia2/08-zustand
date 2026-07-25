@@ -3,9 +3,37 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-
+import type { Metadata } from "next";
 import { fetchNoteById } from "@/lib/api";
 import NoteDetailsClient from "./NoteDetails.client";
+
+type NoteDetailsProps = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({
+  params,
+}: NoteDetailsProps): Promise<Metadata> {
+  const { id } = await params;
+
+  const selectedNote = await fetchNoteById(id);
+
+  return {
+    title: `${selectedNote.title}`,
+    description: `${selectedNote.content}`,
+    openGraph: {
+      title: `${selectedNote.title}`,
+      description: `${selectedNote.content}`,
+      url: `https://notehub.com/notes/${id}`,
+      images: [
+        {
+          url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          width: 1200,
+          height: 630,
+          alt: "NoteHub",
+        },
+      ],
+    },
+  };
+}
 
 interface NoteDetailsPageProps {
   params: Promise<{

@@ -3,9 +3,40 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
+import type { Metadata } from "next";
 
 import { fetchNotes } from "@/lib/api";
 import NotesClient from "./Notes.client";
+
+type FilteredNotesProps = {
+  params: Promise<{ slug: string[] }>;
+};
+
+export async function generateMetadata({
+  params,
+}: FilteredNotesProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const tag = slug?.[0] === "All" ? "All notes" : slug?.[0];
+
+  return {
+    title: `Notes - ${tag} `,
+    description: `Browsed notes tagged with "${tag}". Notehub allows you to filter and view notes based on specific tags for better organization.`,
+    openGraph: {
+      title: `Notes - ${tag} `,
+      description: `Browsed notes tagged with "${tag}". Notehub allows you to filter and view notes based on specific tags for better organization.`,
+      url: `https://notehub.com/notes/filter/${slug.join("/")}`,
+      images: [
+        {
+          url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          width: 1200,
+          height: 630,
+          alt: "NoteHub",
+        },
+      ],
+    },
+  };
+}
 
 interface FilterPageProps {
   params: Promise<{

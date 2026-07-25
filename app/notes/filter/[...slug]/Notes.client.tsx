@@ -1,16 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import NoteList from "../../../../components/NoteList/NoteList";
 import css from "./NotesPage.module.css";
 import { fetchNotes, type FetchNotesResponse } from "../../../../lib/api";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import Pagination from "../../../../components/Pagination/Pagination";
-import Modal from "../../../../components/Modal/Modal";
+// import Modal from "../../../../components/Modal/Modal";
 import SearchBox from "../../../../components/SearchBox/SearchBox";
 import { useDebouncedCallback } from "use-debounce";
 import toast, { Toaster } from "react-hot-toast";
-import NoteForm from "../../../../components/NoteForm/NoteForm";
+// import NoteForm from "../../../../components/NoteForm/NoteForm";
 
 // type NotesClientProps = {
 //   res: FetchNotesResponse;
@@ -20,7 +21,7 @@ interface NotesClientProps {
 }
 export default function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
-  const [isOpenModal, setIsOpenModal] = useState(false);
+  // const [isOpenModal, setIsOpenModal] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [keyWord, setKeyWord] = useState("");
   // const [searchRequest, setSearchRequest] = useState("");
@@ -79,21 +80,24 @@ export default function NotesClient({ tag }: NotesClientProps) {
             onPageChange={setPage}
           />
         )}
-        {
+        {/* {
           <button className={css.button} onClick={() => setIsOpenModal(true)}>
             Create note +
           </button>
-        }
+        } */}
+        <Link href="/notes/action/create" className={css.button}>
+          Create note +
+        </Link>
       </header>
       {data && data.notes.length > 0 && <NoteList notes={data.notes} />}
-      {isOpenModal && (
+      {/* {isOpenModal && (
         <Modal onClose={() => setIsOpenModal(false)}>
           <NoteForm
             onClose={() => setIsOpenModal(false)}
             // resetSearch={resetSearch}
           />
         </Modal>
-      )}
+      )} */}
     </div>
   );
 }
